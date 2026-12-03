@@ -24,10 +24,12 @@ const celebration = document.querySelector('.celebration');
 const aimLabel = document.querySelector('#aimLabel');
 const goalFlash = document.querySelector('#goalFlash');
 const missFlash = document.querySelector('#missFlash');
+const koalaRunner = document.querySelector('#koalaRunner');
 let aim = 'center';
 let score = 0;
 let shooting = false;
 let lastGreeting = -1;
+let koalaRunning = false;
 
 const aimNames = {left: 'ЛЕВЫЙ УГОЛ', center: 'ПО ЦЕНТРУ', right: 'ПРАВЫЙ УГОЛ'};
 
@@ -63,6 +65,16 @@ function nextGreeting() {
   return greetings[index];
 }
 
+function maybeSendKoala() {
+  if (koalaRunning || Math.random() > 0.22) return;
+  koalaRunning = true;
+  koalaRunner.classList.add('koala-on-pitch');
+  koalaRunner.addEventListener('animationend', () => {
+    koalaRunner.classList.remove('koala-on-pitch');
+    koalaRunning = false;
+  }, {once: true});
+}
+
 function shoot() {
   if (shooting) return;
   shooting = true;
@@ -92,6 +104,7 @@ function shoot() {
       showFlash(missFlash);
       aimLabel.textContent = 'ВРАТАРЬ ПОЙМАЛ! МЕНЯЙ УГОЛ';
     }
+    if (!koalaRunning) window.setTimeout(maybeSendKoala, 350);
     window.setTimeout(() => {
       ball.style.transition = 'none';
       ball.style.left = aim === 'left' ? '42%' : aim === 'right' ? '58%' : '50%';
