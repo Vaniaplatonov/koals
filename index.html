@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#082d25">
+  <meta name="description" content="Праздничная футбольная мини-игра для Кости — забей гол и лови поздравление!">
+  <title>Костя, забивай! — праздничная мини-игра</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <main class="page-shell">
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="Костя, забивай! — начало"><span class="brand-ball">⚽</span> MATCH DAY</a>
+      <span class="top-note">SPECIAL EDITION · ДЕНЬ РОЖДЕНИЯ</span>
+    </header>
+
+    <section class="intro" aria-labelledby="headline">
+      <p class="eyebrow"><span class="live-dot"></span> СЕГОДНЯ ИГРАЕМ ЗА КОСТЮ</p>
+      <h1 id="headline">Костя,<br><span>забивай!</span></h1>
+      <p class="intro-copy">Каждый гол — новое поздравление.<br>Покажи, на что способен именинник.</p>
+    </section>
+
+    <section class="game-card" aria-label="Футбольная игра">
+      <div class="scorebar">
+        <div class="team"><span class="team-badge">К</span><span><b>КОСТЯ FC</b><small>ИМЕНИННИК</small></span></div>
+        <div class="score" aria-live="polite"><span id="score">00</span><i>:</i><span class="opponent-score">00</span></div>
+        <div class="match-time"><span class="live-dot"></span><b>90:00</b><small>ФИНАЛЬНЫЙ МАТЧ</small></div>
+      </div>
+
+      <div class="stadium">
+        <div class="stadium-lights" aria-hidden="true"></div>
+        <div class="crowd" aria-hidden="true">▴ ▴ ▴ ▴ ▴ ▴ ▴ ▴ ▴ ▴ ▴ ▴ ▴ ▴ ▴ ▴ ▴ ▴ ▴ ▴ ▴ ▴ ▴ ▴ ▴ ▴ ▴ ▴ ▴ ▴ ▴ ▴ ▴ ▴ ▴ ▴</div>
+        <div class="goal" aria-hidden="true">
+          <div class="goal-net"></div><div class="goal-frame"></div>
+          <div class="keeper" id="keeper"><span class="keeper-head"></span><span class="keeper-body"></span><span class="keeper-arm left"></span><span class="keeper-arm right"></span></div>
+        </div>
+        <div class="field">
+          <div class="field-line halfway"></div><div class="field-circle"></div>
+          <div class="penalty-box"></div><div class="penalty-arc"></div><div class="penalty-spot"></div>
+        </div>
+        <div class="aim-label" id="aimLabel">ВЫБЕРИ УГОЛ И БЕЙ</div>
+        <div class="ball" id="ball" aria-hidden="true">⚽</div>
+        <div class="goal-flash" id="goalFlash" aria-hidden="true">ГООООЛ!</div>
+        <div class="miss-flash" id="missFlash" aria-hidden="true">ВОТ ЭТО СЕЙВ!</div>
+      </div>
+
+      <div class="controls">
+        <div class="control-copy"><b>Твой выход на поле</b><span>Выбери угол удара</span></div>
+        <div class="aim-controls" role="group" aria-label="Угол удара">
+          <button class="aim-btn" data-aim="left" aria-label="Бить в левый угол"><span>↖</span><small>ЛЕВО</small></button>
+          <button class="aim-btn selected" data-aim="center" aria-label="Бить по центру"><span>↑</span><small>ЦЕНТР</small></button>
+          <button class="aim-btn" data-aim="right" aria-label="Бить в правый угол"><span>↗</span><small>ПРАВО</small></button>
+        </div>
+        <button class="shoot-btn" id="shootBtn"><span>БИТЬ ПО ВОРОТАМ</span><b>↗</b></button>
+      </div>
+      <div class="keyboard-hint">НА КОМПЬЮТЕРЕ: <kbd>←</kbd> <kbd>↑</kbd> <kbd>→</kbd> ВЫБОР УГЛА <span>·</span> <kbd>ПРОБЕЛ</kbd> УДАР</div>
+    </section>
+
+    <section class="celebration" aria-live="polite" aria-atomic="true">
+      <span class="celebration-star">✳</span>
+      <div><p id="messageLabel">ПОСЛЕ ГОЛА ПОЯВИТСЯ ПОЗДРАВЛЕНИЕ</p><h2 id="message">Мяч на точке. Трибуны ждут!</h2></div>
+      <span class="celebration-star">✳</span>
+    </section>
+
+    <footer><span>С ДНЁМ РОЖДЕНИЯ, КОСТЯ!</span><span>СДЕЛАНО С ЛЮБОВЬЮ И ФУТБОЛОМ <b>♥</b></span></footer>
+  </main>
+</body>
+</html>
+
